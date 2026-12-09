@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>PROMPT HUB — Creator OS</title>
+  <title>PROMPT HUB — Akshay AI Labs</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -17,93 +17,292 @@
       --danger: #ef4444;
       --border: #334155;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 48px; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px;
-      align-items: center; justify-content: space-between;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 56px;
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .brand-badge {
       background: linear-gradient(135deg, var(--accent), #818cf8);
-      color: #020617; font-weight: 800; padding: 6px 10px; border-radius: 10px; font-size: 13px;
+      color: #020617;
+      font-weight: 900;
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
     }
-    .brand h1 { font-size: 18px; letter-spacing: 0.5px; }
-    .brand small { display: block; color: var(--muted); font-size: 11px; }
-    .actions { display: flex; gap: 8px; align-items: center; }
+
+    .brand h1 {
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
     button, select, input, textarea {
-      background: var(--card-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 9px 12px; font-size: 14px; outline: none;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
     }
-    button { cursor: pointer; font-weight: 600; transition: 0.15s; }
-    button:hover { border-color: var(--accent); }
-    .btn-primary { background: var(--accent); color: #020617; border-color: var(--accent); }
-    .btn-success { background: var(--accent-2); color: #020617; border-color: var(--accent-2); }
-    .btn-danger { background: transparent; color: #fca5a5; border-color: #7f1d1d; }
-    .container { max-width: 960px; margin: 18px auto; padding: 0 14px; }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #020617;
+      border-color: var(--accent);
+    }
+
+    .btn-success {
+      background: var(--accent-2);
+      color: #020617;
+      border-color: var(--accent-2);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: #fca5a5;
+      border-color: #7f1d1d;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
 
     /* Owner OS Panel */
     #ownerOS {
       display: none;
       background: linear-gradient(180deg, #172554 0%, #0f172a 100%);
-      border: 1px solid #3b82f6; border-radius: 16px;
-      padding: 16px; margin-bottom: 20px;
+      border: 1px solid #3b82f6;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
     }
-    .os-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .os-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .os-grid .full { grid-column: 1 / -1; }
-    textarea { width: 100%; min-height: 95px; resize: vertical; }
-    @media (max-width: 640px) { .os-grid { grid-template-columns: 1fr; } }
+
+    .os-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .os-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .os-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    @media (max-width: 640px) {
+      .os-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
     /* Viewer Controls */
-    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-    .toolbar input { flex: 1; min-width: 200px; }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 210px;
+    }
 
     /* Cards */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
     .tag {
-      font-size: 11px; padding: 4px 8px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15); color: var(--accent); font-weight: 700;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
     }
-    .card h3 { font-size: 16px; }
+
+    .card h3 {
+      font-size: 16px;
+    }
+
     .prompt-box {
-      background: var(--bg); border: 1px solid #1e293b; border-radius: 10px;
-      padding: 10px; font-size: 13px; color: #e2e8f0; white-space: pre-wrap;
-      max-height: 150px; overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      max-height: 165px;
+      overflow-y: auto;
     }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
-    .owner-btns { display: none; gap: 6px; }
-    .is-owner .owner-btns { display: flex; }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+
+    .owner-btns {
+      display: none;
+      gap: 6px;
+    }
+
+    .is-owner .owner-btns {
+      display: flex;
+    }
 
     /* Modal */
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8);
-      z-index: 50; align-items: center; justify-content: center; padding: 16px;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
+
     .modal {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      width: 100%; max-width: 400px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 410px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .empty { text-align: center; color: var(--muted); padding: 40px 16px; border: 1px dashed var(--border); border-radius: 14px; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 42px 16px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--accent-2);
+      color: #020617;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: none;
+      z-index: 80;
+    }
   </style>
 </head>
 <body>
-
   <header>
     <div class="brand">
-      <div class="brand-badge">PH</div>
+      <div class="brand-badge">AKSHAY AI</div>
       <div>
-        <h1>PROMPT HUB</h1>
-        <small id="modeLabel">Viewer Mode • Creator Posts Only</small>
+        <h1>PROMPT HUB • Akshay AI Labs</h1>
+        <small id="modeLabel">Viewer Mode • Akshay Creator Posts Only</small>
       </div>
     </div>
     <div class="actions">
@@ -116,13 +315,13 @@
     <section id="ownerOS">
       <div class="os-top">
         <div>
-          <h2 style="font-size: 16px;">⚡ Creator Operating System (Admin Control)</h2>
-          <small style="color: #cbd5e1;">ఇక్కడ మీరు పోస్ట్ చేసేవి మాత్రమే వ్యూయర్స్‌కు కనిపిస్తాయి.</small>
+          <h2 style="font-size: 16px;">Akshay AI Labs — Creator OS (Admin Control)</h2>
+          <small style="color: #cbd5e1;">ఇక్కడ మీరు పోస్ట్ చేసిన ప్రాంప్ట్‌లు మాత్రమే వ్యూయర్స్‌కు కనిపిస్తాయి.</small>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button onclick="exportData()">Export JSON</button>
           <button onclick="document.getElementById('importFile').click()">Import JSON</button>
-          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+          <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)" />
           <button class="btn-danger" onclick="logoutOwner()">Logout</button>
         </div>
       </div>
@@ -137,7 +336,7 @@
           <option value="Image / Prompt">Image / Prompt</option>
         </select>
         <textarea id="promptInput" class="full" placeholder="మీ ప్రాంప్ట్ లేదా స్క్రిప్ట్ ఇక్కడ రాయండి..." required></textarea>
-        <div class="full" style="display:flex; gap:10px;">
+        <div class="full" style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button type="submit" class="btn-success" id="saveBtn">Publish Post</button>
           <button type="button" onclick="resetForm()">Clear</button>
         </div>
@@ -146,7 +345,7 @@
 
     <!-- VIEWER SEARCH & FILTER -->
     <div class="toolbar">
-      <input type="search" id="searchInput" placeholder="ప్రాంప్ట్‌లు వెతకండి..." oninput="renderList()" />
+      <input type="search" id="searchInput" placeholder="Akshay AI Labs ప్రాంప్ట్‌లు వెతకండి..." oninput="renderList()" />
       <select id="filterCategory" onchange="renderList()">
         <option value="ALL">All Categories</option>
         <option value="AI Video">AI Video</option>
@@ -163,37 +362,56 @@
   <!-- OWNER LOGIN MODAL -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
-      <h3 style="font-size: 17px;">Owner Authentication</h3>
-      <p style="font-size: 13px; color: var(--muted);">మీ ఓనర్ Gmail మరియు Secret PIN ఎంటర్ చేసి కంట్రోల్ ప్యానెల్ ఓపెన్ చేయండి.</p>
-      <input type="email" id="loginEmail" placeholder="Owner Gmail (e.g. yourname@gmail.com)" />
-      <input type="password" id="loginPin" placeholder="Owner PIN (Default: 1920)" />
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <h3 style="font-size: 17px;">Akshay AI Labs — Owner Authentication</h3>
+      <p style="font-size: 13px; color: var(--muted);">
+        మీ ఓనర్ Gmail మరియు Secret PIN ఎంటర్ చేసి కంట్రోల్ ప్యానెల్ ఓపెన్ చేయండి.
+      </p>
+      <input type="email" id="loginEmail" placeholder="Owner Gmail (mralshay19@gmail.com)" autocomplete="email" />
+      <input type="password" id="loginPin" placeholder="Owner PIN" autocomplete="current-password" />
+      <div style="display: flex; gap: 8px; justify-content: flex-end;">
         <button onclick="closeAuthModal()">Cancel</button>
         <button class="btn-primary" onclick="verifyOwner()">Unlock OS</button>
       </div>
     </div>
   </div>
 
+  <div class="toast" id="toast">Copied!</div>
+
   <script>
-    // మీ Gmail మరియు PIN ఇక్కడ మీకు నచ్చినట్టు మార్చుకోండి
     const OWNER_CONFIG = {
-      email: "owner@gmail.com",
-      pin: "1920"
+      email: "mralshay19@gmail.com",
+      pin: "A.R"
     };
 
-    const STORAGE_KEY = "prompt_hub_creator_posts_v1";
-    const SESSION_KEY = "prompt_hub_owner_session_v1";
+    const STORAGE_KEY = "akshay_ai_labs_prompt_hub_posts_v1";
+    const SESSION_KEY = "akshay_ai_labs_owner_session_v1";
 
-    // ప్రారంభంలో మీరు పోస్ట్ చేసినవి (ఖాళీగా ఉంచాలంటే [] అని మార్చండి)
     const INITIAL_POSTS = [
       {
         id: "post-1",
         title: "Cinematic AI Motivational Reel Prompt",
         category: "Motivation",
-        prompt: "A focused young creator working late at night with warm desk lamp light, calm determination, 4k cinematic shot, vertical 9:16 framing.",
+        prompt: "A focused young Indian creator working late at night with warm desk lamp light, calm determination, 4k cinematic framing, shallow depth of field, inspiring atmosphere.",
+        createdAt: new Date().toISOString()
+      },
+      {
+        id: "post-2",
+        title: "Mobile AI App Explainer Visual Prompt",
+        category: "AI Apps",
+        prompt: "Clean modern smartphone mockup displaying smart AI workflow cards on a dark studio table, soft cyan rim lighting, crisp UI details, 4k photorealistic.",
         createdAt: new Date().toISOString()
       }
     ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2000);
+    }
 
     function loadPosts() {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -201,7 +419,12 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_POSTS));
         return [...INITIAL_POSTS];
       }
-      try { return JSON.parse(raw); } catch { return []; }
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
     }
 
     function savePosts(list) {
@@ -217,8 +440,8 @@
       document.getElementById("ownerOS").style.display = active ? "block" : "none";
       document.getElementById("appRoot").classList.toggle("is-owner", active);
       document.getElementById("modeLabel").textContent = active
-        ? "Owner OS Active • Full Edit & Publish Control"
-        : "Viewer Mode • Creator Posts Only";
+        ? "Owner OS Active • Akshay AI Labs Full Control"
+        : "Viewer Mode • Akshay Creator Posts Only";
       document.getElementById("authBtn").textContent = active ? "Owner OS ON" : "Owner Login";
     }
 
@@ -227,6 +450,8 @@
         document.getElementById("ownerOS").scrollIntoView({ behavior: "smooth" });
         return;
       }
+      document.getElementById("loginEmail").value = "";
+      document.getElementById("loginPin").value = "";
       document.getElementById("authModal").style.display = "flex";
     }
 
@@ -243,6 +468,7 @@
         closeAuthModal();
         updateOwnerUI();
         renderList();
+        showToast("Akshay AI Labs OS Unlocked!");
       } else {
         alert("Owner Gmail లేదా PIN తప్పుగా ఉంది.");
       }
@@ -253,24 +479,35 @@
       resetForm();
       updateOwnerUI();
       renderList();
+      showToast("Logged out");
+    }
+
+    function resetForm() {
+      document.getElementById("editId").value = "";
+      document.getElementById("titleInput").value = "";
+      document.getElementById("categoryInput").value = "AI Video";
+      document.getElementById("promptInput").value = "";
+      document.getElementById("saveBtn").textContent = "Publish Post";
     }
 
     function savePrompt(e) {
       e.preventDefault();
       if (!isOwnerLoggedIn()) return;
 
-      const editId = document.getElementById("editId").value;
+      const editId = document.getElementById("editId").value.trim();
       const title = document.getElementById("titleInput").value.trim();
       const category = document.getElementById("categoryInput").value;
       const prompt = document.getElementById("promptInput").value.trim();
+
       if (!title || !prompt) return;
 
       const posts = loadPosts();
       if (editId) {
-        const idx = posts.findIndex(p => p.id === editId);
+        const idx = posts.findIndex((p) => p.id === editId);
         if (idx !== -1) {
-          posts[idx] = { ...posts[idx], title, category, prompt };
+          posts[idx] = { ...posts[idx], title, category, prompt, updatedAt: new Date().toISOString() };
         }
+        showToast("Post Updated!");
       } else {
         posts.unshift({
           id: "post-" + Date.now(),
@@ -279,6 +516,7 @@
           prompt,
           createdAt: new Date().toISOString()
         });
+        showToast("Post Published!");
       }
 
       savePosts(posts);
@@ -286,10 +524,11 @@
       renderList();
     }
 
-    function editPost(id) {
+    function startEdit(id) {
       if (!isOwnerLoggedIn()) return;
-      const post = loadPosts().find(p => p.id === id);
+      const post = loadPosts().find((p) => p.id === id);
       if (!post) return;
+
       document.getElementById("editId").value = post.id;
       document.getElementById("titleInput").value = post.title;
       document.getElementById("categoryInput").value = post.category;
@@ -300,96 +539,117 @@
 
     function deletePost(id) {
       if (!isOwnerLoggedIn()) return;
-      if (!confirm("ఈ పోస్ట్‌ను తొలగించాలా?")) return;
-      const next = loadPosts().filter(p => p.id !== id);
-      savePosts(next);
+      if (!confirm("ఈ పోస్ట్‌ను శాశ్వతంగా డిలీట్ చేయాలా?")) return;
+
+      const filtered = loadPosts().filter((p) => p.id !== id);
+      savePosts(filtered);
       renderList();
+      showToast("Post Deleted");
     }
 
-    function resetForm() {
-      document.getElementById("editId").value = "";
-      document.getElementById("titleInput").value = "";
-      document.getElementById("promptInput").value = "";
-      document.getElementById("saveBtn").textContent = "Publish Post";
+    function copyPrompt(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast("Prompt Copied!"))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
     }
 
-    function copyText(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const old = btn.textContent;
-        btn.textContent = "Copied!";
-        setTimeout(() => btn.textContent = old, 1200);
-      });
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Prompt Copied!");
     }
 
-    function exportData() {
-      const dataStr = JSON.stringify(loadPosts(), null, 2);
-      const blob = new Blob([dataStr], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "prompt-hub-posts.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (Array.isArray(parsed)) {
-            savePosts(parsed);
-            renderList();
-            alert("పోస్ట్‌లు విజయవంతంగా ఇంపోర్ట్ అయ్యాయి.");
-          }
-        } catch {
-          alert("సరైన JSON ఫైల్ ఎంచుకోండి.");
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function escapeHTML(str) {
+    function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function renderList() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const cat = document.getElementById("filterCategory").value;
-      const posts = loadPosts().filter(p => {
+      const container = document.getElementById("postsContainer");
+
+      const posts = loadPosts().filter((p) => {
         const matchCat = cat === "ALL" || p.category === cat;
-        const matchQ = !q || p.title.toLowerCase().includes(q) || p.prompt.toLowerCase().includes(q);
+        const matchQ =
+          !q ||
+          String(p.title || "").toLowerCase().includes(q) ||
+          String(p.prompt || "").toLowerCase().includes(q) ||
+          String(p.category || "").toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
-      const container = document.getElementById("postsContainer");
       if (!posts.length) {
-        container.innerHTML = `<div class="empty">ఇంకా పోస్ట్‌లు ఏమీ లేవు.</div>`;
+        container.innerHTML = `<div class="empty">ఇంకా ప్రాంప్ట్ పోస్ట్‌లు ఏమీ లేవు.</div>`;
         return;
       }
 
-      container.innerHTML = posts.map(p => `
-        <article class="card">
-          <div class="card-head">
-            <span class="tag">${escapeHTML(p.category)}</span>
-          </div>
-          <h3>${escapeHTML(p.title)}</h3>
-          <div class="prompt-box">${escapeHTML(p.prompt)}</div>
-          <div class="card-foot">
-            <button class="btn-primary" onclick='copyText(${JSON.stringify(p.prompt)}, this)'>Copy</button>
-            <div class="owner-btns">
-              <button onclick="editPost('${p.id}')">Edit</button>
-              <button class="btn-danger" onclick="deletePost('${p.id}')">Delete</button>
+      container.innerHTML = posts
+        .map(
+          (p) => `
+          <article class="card">
+            <div class="card-head">
+              <h3>${escapeHtml(p.title)}</h3>
+              <span class="tag">${escapeHtml(p.category)}</span>
             </div>
-          </div>
-        </article>
-      `).join("");
+            <div class="prompt-box">${escapeHtml(p.prompt)}</div>
+            <div class="card-foot">
+              <button class="btn-primary" onclick='copyPrompt(${JSON.stringify(String(p.prompt))})'>Copy Prompt</button>
+              <div class="owner-btns">
+                <button onclick="startEdit('${escapeHtml(p.id)}')">Edit</button>
+                <button class="btn-danger" onclick="deletePost('${escapeHtml(p.id)}')">Delete</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function exportData() {
+      if (!isOwnerLoggedIn()) return;
+      const dataStr = JSON.stringify(loadPosts(), null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "akshay-ai-labs-prompts-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup Exported");
+    }
+
+    function importData(event) {
+      if (!isOwnerLoggedIn()) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed)) throw new Error("Invalid format");
+          savePosts(parsed);
+          renderList();
+          showToast("Backup Imported!");
+        } catch {
+          alert("సరైన JSON ఫైల్ సెలెక్ట్ చేయండి.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
     }
 
     updateOwnerUI();
