@@ -1,21 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROMPT HUB • Akshay AI Labs</title>
+  <title>AI Photo & Video Prompts Hub</title>
   <style>
     :root {
-      --bg: #090d16;
-      --card: #111827;
-      --card-2: #182234;
-      --text: #f3f6fc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --danger: #ef4444;
-      --success: #22c55e;
-      --border: rgba(148, 163, 184, 0.16);
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-inner: #0d131d;
+      --text: #f3f6fb;
+      --muted: #9aa6bc;
+      --accent: #6366f1;
+      --green: #22c55e;
+      --border: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -26,551 +24,286 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #132038 0%, var(--bg) 55%);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 60px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(9, 13, 22, 0.85);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #06101d;
-    }
-
-    .btn-ghost {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    .btn-success {
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 24px 16px 60px;
+      line-height: 1.55;
     }
 
     .container {
-      max-width: 900px;
-      margin: 22px auto;
-      padding: 0 16px;
+      max-width: 1080px;
+      margin: 0 auto;
     }
 
-    .status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      font-size: 0.85rem;
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
       color: var(--muted);
+      font-size: 0.95rem;
     }
 
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      margin-right: 6px;
-    }
-
-    .controls {
+    /* Filter / Search Bar */
+    .top-bar {
       display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
       flex-wrap: wrap;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
     }
 
     .search-input {
       flex: 1;
-      min-width: 200px;
-    }
-
-    .category-select {
-      width: auto;
-      min-width: 145px;
-    }
-
-    .panel {
+      min-width: 220px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 20px;
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
     }
 
-    .panel h2 {
-      font-size: 1.05rem;
-      margin-bottom: 12px;
-    }
-
-    .form-grid {
+    /* Cards Grid */
+    .cards-grid {
       display: grid;
-      gap: 12px;
-    }
-
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-      line-height: 1.45;
-    }
-
-    .prompt-list {
-      display: grid;
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
     }
 
     .prompt-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .prompt-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+    .prompt-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(99, 102, 241, 0.5);
     }
 
-    .prompt-title {
-      font-size: 1.02rem;
-      font-weight: 700;
+    /* 1. TOP: Trial Photo */
+    .photo-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #080b11;
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .badge {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 3px 10px;
-      border-radius: 999px;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 15, 23, 0.78);
+      backdrop-filter: blur(6px);
+      color: #fff;
       font-size: 0.75rem;
       font-weight: 600;
-    }
-
-    .prompt-text {
-      background: var(--card-2);
+      padding: 4px 10px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      color: #e2e8f0;
     }
 
-    .prompt-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
+    /* 2. BOTTOM: Prompt & Links */
+    .card-body {
       padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
       display: flex;
-    }
-
-    .modal {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      width: 100%;
-      max-width: 400px;
-      display: grid;
+      flex-direction: column;
+      flex: 1;
       gap: 12px;
     }
 
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--accent);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 60;
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
     }
 
-    .toast.show {
-      opacity: 1;
+    .prompt-text-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.85rem;
+      color: #dbe4f3;
+      max-height: 130px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-copy {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-copy.copied {
+      background: var(--green);
+      color: #06140b;
+    }
+
+    .btn-app {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-app:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .photo-link-row {
+      text-align: right;
+      font-size: 0.78rem;
+    }
+
+    .photo-link-row a {
+      color: var(--muted);
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <span class="brand-title">PROMPT HUB • Akshay AI Labs</span>
-      <span class="brand-sub">Curated AI Prompts • Real-Time Cloud Sync</span>
-    </div>
-    <div class="header-actions">
-      <button id="authBtn" class="btn-ghost">Owner Login</button>
-    </div>
-  </header>
+  <div class="container">
+    <header>
+      <h1>AI Trial Photos &amp; Prompts</h1>
+      <p>పైన ట్రయల్ ఫోటో చూడండి — కింద ఉన్న Prompt కాపీ చేసి యాప్ లింక్ ద్వారా మీ వీడియో/ఫోటో జనరేట్ చేసుకోండి.</p>
+    </header>
 
-  <main class="container">
-    <div class="status-bar">
-      <div><span class="dot"></span><span id="syncStatus">Live Sync Connected</span></div>
-      <div id="roleLabel">Mode: Visitor (View & Copy)</div>
-    </div>
-
-    <!-- Owner Editor Panel -->
-    <section id="ownerPanel" class="panel" style="display: none;">
-      <h2 id="formHeading">Add New Prompt</h2>
-      <div class="form-grid">
-        <input id="promptTitle" type="text" placeholder="Prompt Title (e.g., Cinematic AI Poster)" />
-        <select id="promptCategory">
-          <option value="AI Image & Video">AI Image & Video</option>
-          <option value="Motivation & Script">Motivation & Script</option>
-          <option value="Mobile AI Tools">Mobile AI Tools</option>
-          <option value="Coding & Productivity">Coding & Productivity</option>
-        </select>
-        <textarea id="promptContent" placeholder="Write your full prompt here..."></textarea>
-        <div class="prompt-actions">
-          <button id="savePromptBtn" class="btn-primary">Publish Prompt</button>
-          <button id="cancelEditBtn" class="btn-ghost" style="display: none;">Cancel Edit</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Search & Filter -->
-    <div class="controls">
-      <input id="searchInput" class="search-input" type="text" placeholder="Search prompts..." />
-      <select id="filterCategory" class="category-select">
-        <option value="ALL">All Categories</option>
-        <option value="AI Image & Video">AI Image & Video</option>
-        <option value="Motivation & Script">Motivation & Script</option>
-        <option value="Mobile AI Tools">Mobile AI Tools</option>
-        <option value="Coding & Productivity">Coding & Productivity</option>
-      </select>
+    <div class="top-bar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="ప్రాంప్ట్ లేదా స్టైల్ పేరు సెర్చ్ చేయండి..."
+      />
     </div>
 
-    <!-- Prompts Container -->
-    <section id="promptsList" class="prompt-list"></section>
-  </main>
-
-  <!-- Owner Login Modal -->
-  <div id="loginModal" class="modal-backdrop">
-    <div class="modal">
-      <h3>Owner Authentication</h3>
-      <p style="font-size: 0.85rem; color: var(--muted);">Enter owner Gmail and PIN to manage prompts.</p>
-      <input id="ownerEmailInput" type="email" placeholder="Owner Gmail" />
-      <input id="ownerPinInput" type="password" placeholder="Owner PIN" />
-      <div class="prompt-actions">
-        <button id="submitLoginBtn" class="btn-primary">Unlock Owner Mode</button>
-        <button id="closeModalBtn" class="btn-ghost">Close</button>
-      </div>
-    </div>
+    <!-- ఇక్కడ కార్డ్స్ ఆటోమేటిక్‌గా వస్తాయి -->
+    <div class="cards-grid" id="cardsGrid"></div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <script>
+    // ============================================================
+    // ఇక్కడ మీ ఫోటో లింక్స్ (imageUrl), ప్రాంప్ట్స్ (prompt), యాప్ లింక్స్ (appUrl) యాడ్ చేయండి
+    // ============================================================
+    const PROMPTS_DATA = [
+      {
+        title: "Bottom-to-Top Tilt & Smile Video",
+        tag: "Image to Video",
+        // మీ ట్రయల్ ఫోటో URL లేదా లోకల్ ఫైల్ పేరు (ఉదా: "images/trial1.jpg") ఇక్కడ పెట్టండి
+        imageUrl: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+        prompt:
+          "Start with a low-angle shot of the person's shoes and trousers from the uploaded photo, then smoothly tilt and pan the camera upward in warm natural daylight on a house veranda. As the camera rises past the outfit and hands holding a phone, the person from the photo naturally turns toward the camera and looks back with a warm, genuine smile. Candid social media reel style, smooth camera movement, natural lighting, realistic motion.",
+        appName: "Open AI App",
+        appUrl: "https://klingai.com/" // మీ యాప్ లేదా వెబ్‌సైట్ లింక్ ఇక్కడ పెట్టండి
+      },
+      {
+        title: "Outdoor Veranda Portrait Reel",
+        tag: "Image to Video",
+        imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+        prompt:
+          "Smooth upward camera tilt starting from the waist and shirt up to the face of the person from the uploaded photo in bright, warm afternoon sunlight outdoors. The person stands casually, turns slightly toward the camera, and smiles warmly. Natural movement, cinematic handheld reel aesthetic, crisp focus.",
+        appName: "Open AI App",
+        appUrl: "https://runwayml.com/"
+      },
+      {
+        title: "Cinematic Slow-Motion Turn",
+        tag: "Photo Animation",
+        imageUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+        prompt:
+          "Subtle slow-motion camera push-in toward the person from the uploaded photo, soft golden hour sunlight, natural wind in hair and clothes, relaxed smile toward the lens, realistic cinematic video quality.",
+        appName: "Open AI App",
+        appUrl: "https://lumalabs.ai/"
+      }
+    ];
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, push, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-    const OWNER_EMAIL = "mralshay19@gmail.com";
-    const OWNER_PIN = "A.R";
-    const DATABASE_URL = "https://akshay-prompt-hub-default-rtdb.firebaseio.com";
-
-    const app = initializeApp({ databaseURL: DATABASE_URL });
-    const db = getDatabase(app);
-    const promptsRef = ref(db, "prompts");
-
-    let isOwner = sessionStorage.getItem("akshay_ai_labs_owner") === "true";
-    let allPrompts = [];
-    let editingId = null;
-
-    const authBtn = document.getElementById("authBtn");
-    const roleLabel = document.getElementById("roleLabel");
-    const syncStatus = document.getElementById("syncStatus");
-    const ownerPanel = document.getElementById("ownerPanel");
-    const formHeading = document.getElementById("formHeading");
-    const promptTitle = document.getElementById("promptTitle");
-    const promptCategory = document.getElementById("promptCategory");
-    const promptContent = document.getElementById("promptContent");
-    const savePromptBtn = document.getElementById("savePromptBtn");
-    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const cardsGrid = document.getElementById("cardsGrid");
     const searchInput = document.getElementById("searchInput");
-    const filterCategory = document.getElementById("filterCategory");
-    const promptsList = document.getElementById("promptsList");
 
-    const loginModal = document.getElementById("loginModal");
-    const ownerEmailInput = document.getElementById("ownerEmailInput");
-    const ownerPinInput = document.getElementById("ownerPinInput");
-    const submitLoginBtn = document.getElementById("submitLoginBtn");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const toast = document.getElementById("toast");
+    function renderCards(items) {
+      cardsGrid.innerHTML = "";
 
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2200);
-    }
+      items.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "prompt-card";
 
-    function updateOwnerUI() {
-      ownerPanel.style.display = isOwner ? "block" : "none";
-      roleLabel.textContent = isOwner
-        ? `Mode: Owner (${OWNER_EMAIL})`
-        : "Mode: Visitor (View & Copy)";
-      authBtn.textContent = isOwner ? "Logout Owner" : "Owner Login";
-      renderPrompts();
-    }
+        card.innerHTML = `
+          <div class="photo-box">
+            <span class="badge">${item.tag}</span>
+            <img src="${item.imageUrl}" alt="${item.title}" loading="lazy" />
+          </div>
 
-    authBtn.addEventListener("click", () => {
-      if (isOwner) {
-        isOwner = false;
-        sessionStorage.removeItem("akshay_ai_labs_owner");
-        resetForm();
-        updateOwnerUI();
-        showToast("Logged out of Owner Mode");
-      } else {
-        ownerEmailInput.value = "";
-        ownerPinInput.value = "";
-        loginModal.classList.add("open");
-      }
-    });
+          <div class="card-body">
+            <h2 class="card-title">${item.title}</h2>
 
-    closeModalBtn.addEventListener("click", () => {
-      loginModal.classList.remove("open");
-    });
+            <div class="prompt-text-box" id="prompt-${index}">${item.prompt}</div>
 
-    submitLoginBtn.addEventListener("click", () => {
-      const email = ownerEmailInput.value.trim().toLowerCase();
-      const pin = ownerPinInput.value.trim();
-      if (email === OWNER_EMAIL.toLowerCase() && pin === OWNER_PIN) {
-        isOwner = true;
-        sessionStorage.setItem("akshay_ai_labs_owner", "true");
-        loginModal.classList.remove("open");
-        updateOwnerUI();
-        showToast("Welcome, Akshay AI Labs Owner!");
-      } else {
-        showToast("Invalid Gmail or PIN");
-      }
-    });
+            <div class="btn-group">
+              <button type="button" class="btn btn-copy" data-index="${index}">
+                Copy Prompt
+              </button>
+              <a href="${item.appUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-app">
+                ${item.appName} ↗
+              </a>
+            </div>
 
-    function resetForm() {
-      editingId = null;
-      formHeading.textContent = "Add New Prompt";
-      savePromptBtn.textContent = "Publish Prompt";
-      cancelEditBtn.style.display = "none";
-      promptTitle.value = "";
-      promptContent.value = "";
-      promptCategory.selectedIndex = 0;
-    }
+            <div class="photo-link-row">
+              <a href="${item.imageUrl}" target="_blank" rel="noopener noreferrer">
+                ఫోటో లింక్ చూడండి / డౌన్‌లోడ్
+              </a>
+            </div>
+          </div>
+        `;
 
-    cancelEditBtn.addEventListener("click", resetForm);
-
-    savePromptBtn.addEventListener("click", async () => {
-      if (!isOwner) {
-        showToast("Only Owner can publish prompts");
-        return;
-      }
-
-      const title = promptTitle.value.trim();
-      const category = promptCategory.value;
-      const content = promptContent.value.trim();
-
-      if (!title || !content) {
-        showToast("Please enter both title and prompt");
-        return;
-      }
-
-      try {
-        if (editingId) {
-          await update(ref(db, `prompts/${editingId}`), {
-            title,
-            category,
-            content,
-            updatedAt: Date.now()
-          });
-          showToast("Prompt updated live!");
-        } else {
-          const newRef = push(promptsRef);
-          await set(newRef, {
-            id: newRef.key,
-            title,
-            category,
-            content,
-            createdAt: Date.now()
-          });
-          showToast("Prompt published live!");
-        }
-        resetForm();
-      } catch (err) {
-        console.error(err);
-        showToast("Failed to save prompt. Check Firebase Rules.");
-      }
-    });
-
-    function escapeHTML(str = "") {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderPrompts() {
-      const q = searchInput.value.trim().toLowerCase();
-      const cat = filterCategory.value;
-
-      const filtered = allPrompts.filter((item) => {
-        const matchesCat = cat === "ALL" || item.category === cat;
-        const matchesQuery =
-          !q ||
-          (item.title && item.title.toLowerCase().includes(q)) ||
-          (item.content && item.content.toLowerCase().includes(q)) ||
-          (item.category && item.category.toLowerCase().includes(q));
-        return matchesCat && matchesQuery;
+        cardsGrid.appendChild(card);
       });
 
-      if (!filtered.length) {
-        promptsList.innerHTML = `<div class="empty">No prompts found yet.</div>`;
-        return;
-      }
-
-      promptsList.innerHTML = filtered
-        .map(
-          (item) => `
-          <article class="prompt-card" data-id="${escapeHTML(item.id)}">
-            <div class="prompt-top">
-              <h3 class="prompt-title">${escapeHTML(item.title)}</h3>
-              <span class="badge">${escapeHTML(item.category || "General")}</span>
-            </div>
-            <div class="prompt-text">${escapeHTML(item.content)}</div>
-            <div class="prompt-actions">
-              <button class="btn-success copy-btn" data-copy="${escapeHTML(item.content)}">Copy Prompt</button>
-              ${
-                isOwner
-                  ? `
-                <button class="btn-ghost edit-btn" data-id="${escapeHTML(item.id)}">Edit</button>
-                <button class="btn-danger delete-btn" data-id="${escapeHTML(item.id)}">Delete</button>
-              `
-                  : ""
-              }
-            </div>
-          </article>
-        `
-        )
-        .join("");
-
-      promptsList.querySelectorAll(".copy-btn").forEach((btn) => {
+      // Copy Button Event
+      document.querySelectorAll(".btn-copy").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const text = btn.getAttribute("data-copy") || "";
+          const idx = btn.getAttribute("data-index");
+          const text = items[idx].prompt;
           try {
             await navigator.clipboard.writeText(text);
-            showToast("Prompt copied!");
           } catch {
             const temp = document.createElement("textarea");
             temp.value = text;
@@ -578,67 +311,30 @@
             temp.select();
             document.execCommand("copy");
             document.body.removeChild(temp);
-            showToast("Prompt copied!");
           }
+          btn.textContent = "Copied ✓";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = "Copy Prompt";
+            btn.classList.remove("copied");
+          }, 1600);
         });
       });
-
-      if (isOwner) {
-        promptsList.querySelectorAll(".edit-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.getAttribute("data-id");
-            const target = allPrompts.find((p) => p.id === id);
-            if (!target) return;
-            editingId = id;
-            promptTitle.value = target.title || "";
-            promptCategory.value = target.category || "AI Image & Video";
-            promptContent.value = target.content || "";
-            formHeading.textContent = "Edit Prompt";
-            savePromptBtn.textContent = "Save Changes";
-            cancelEditBtn.style.display = "inline-block";
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          });
-        });
-
-        promptsList.querySelectorAll(".delete-btn").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const id = btn.getAttribute("data-id");
-            try {
-              await remove(ref(db, `prompts/${id}`));
-              showToast("Prompt deleted!");
-            } catch (err) {
-              console.error(err);
-              showToast("Delete failed");
-            }
-          });
-        });
-      }
     }
 
-    searchInput.addEventListener("input", renderPrompts);
-    filterCategory.addEventListener("change", renderPrompts);
+    // Search Filter
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = PROMPTS_DATA.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.prompt.toLowerCase().includes(q) ||
+          item.tag.toLowerCase().includes(q)
+      );
+      renderCards(filtered);
+    });
 
-    onValue(
-      promptsRef,
-      (snapshot) => {
-        syncStatus.textContent = "Live Sync Connected";
-        const val = snapshot.val();
-        if (!val) {
-          allPrompts = [];
-        } else {
-          allPrompts = Object.entries(val)
-            .map(([key, item]) => ({ id: key, ...item }))
-            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        }
-        renderPrompts();
-      },
-      (error) => {
-        console.error(error);
-        syncStatus.textContent = "Sync Error — Check Firebase Rules";
-      }
-    );
-
-    updateOwnerUI();
+    renderCards(PROMPTS_DATA);
   </script>
 </body>
 </html>
